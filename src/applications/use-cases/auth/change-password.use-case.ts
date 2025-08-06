@@ -23,7 +23,7 @@ export interface ChangePasswordCommand {
 
 @Injectable()
 export class ChangePasswordUseCase
-  implements CommandBase<ChangePasswordCommand, any>
+  implements CommandBase<ChangePasswordCommand, string>
 {
   constructor(
     @Inject(USER_REPOSITORY)
