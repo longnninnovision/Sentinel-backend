@@ -16,4 +16,11 @@ export interface IUserRepository {
    * @returns The user entity or null if not found.
    */
   findById(id: number): Promise<UserEntity | null>;
+
+  /**
+   * Saves a user's information (for both creation and updates).
+   * @param user The user entity to save.
+   * @returns The saved user entity.
+   */
+  save(user: UserEntity): Promise<UserEntity>;
 }

@@ -20,4 +20,8 @@ export class UserRepository implements IUserRepository {
       id,
     });
   }
+
+  async save(user: UserEntity): Promise<UserEntity> {
+    return this.userRepository.save(user);
+  }
 }

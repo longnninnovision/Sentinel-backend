@@ -13,16 +13,18 @@ import {
   IBcryptService,
 } from 'src/applications/services/bcrypt.service';
 import { ChangePasswordRequestDto } from 'src/presentations/auth/dtos/change-password.request.dto';
-import { ChangePasswordResponseDto } from 'src/presentations/auth/dtos/change-password.response.dto';
 import { CommandBase } from 'src/shared/base/command.base';
+import { UserInRequest } from 'src/shared/base/user-in-request.base';
 
 export interface ChangePasswordCommand {
-  userId: string;
+  userRequest: UserInRequest;
   dto: ChangePasswordRequestDto;
 }
 
 @Injectable()
-export class ChangePasswordUseCase implements CommandBase<any, any> {
+export class ChangePasswordUseCase
+  implements CommandBase<ChangePasswordCommand, any>
+{
   constructor(
     @Inject(USER_REPOSITORY)
     private readonly userRepository: IUserRepository,
@@ -30,5 +32,24 @@ export class ChangePasswordUseCase implements CommandBase<any, any> {
     private readonly bcryptService: IBcryptService,
   ) {}
 
-  async execute(command: any): Promise<any> {}
+  async execute({ userRequest, dto }: ChangePasswordCommand): Promise<string> {
+    const user = await this.userRepository.findById(userRequest.userId);
+    if (!user) {
+      throw new NotFoundException('user_not_found');
+    }
+
+    const isCurrentPasswordValid = await this.bcryptService.compare(
+      dto.oldPassword,
+      user.password,
+    );
+    if (!isCurrentPasswordValid) {
+      throw new UnauthorizedException('invalid_password');
+    }
+
+    const newPasswordHash = await this.bcryptService.hash(dto.newPassword);
+    user.password = newPasswordHash;
+    await this.userRepository.save(user);
+
+    return 'password_changed_successfully';
+  }
 }

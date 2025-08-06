@@ -4,6 +4,8 @@ import { LoginRequestDto } from 'src/presentations/auth/dtos/login.request.dto';
 import { ChangePasswordRequestDto } from './dtos/change-password.request.dto';
 import { ChangePasswordUseCase } from 'src/applications/use-cases/auth/change-password.use-case';
 import { Public } from 'src/shared/common/decorators/public.decorator';
+import { UserRequest } from 'src/shared/common/decorators/user-request.decorator';
+import { UserInRequest } from 'src/shared/base/user-in-request.base';
 
 @Controller('auth')
 export class AuthController {
@@ -19,7 +21,13 @@ export class AuthController {
   }
 
   @Post('change-password')
-  changePassword(@Body() changePasswordDto: ChangePasswordRequestDto) {
-    return this.changePasswordUseCase.execute(changePasswordDto);
+  changePassword(
+    @Body() changePasswordDto: ChangePasswordRequestDto,
+    @UserRequest() userRequest: UserInRequest,
+  ) {
+    return this.changePasswordUseCase.execute({
+      userRequest,
+      dto: changePasswordDto,
+    });
   }
 }
