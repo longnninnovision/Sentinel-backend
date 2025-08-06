@@ -1,11 +1,11 @@
 import { Module } from '@nestjs/common';
-import { JwtInfrastructureModule } from 'src/infrastructure/jwt-token/jwt-token.module';
 import { LoginUseCase } from 'src/applications/use-cases/auth/login.use-case';
 import { AuthController } from './auth.controller';
+import { ChangePasswordUseCase } from 'src/applications/use-cases/auth/change-password.use-case';
 
 @Module({
-  imports: [JwtInfrastructureModule],
+  imports: [],
   controllers: [AuthController],
-  providers: [LoginUseCase],
+  providers: [LoginUseCase, ChangePasswordUseCase],
 })
 export class AuthModule {}

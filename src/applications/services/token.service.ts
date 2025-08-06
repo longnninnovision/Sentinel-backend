@@ -1,7 +1,7 @@
 export const TOKEN_SERVICE = Symbol('TOKEN_SERVICE');
 
 export interface ITokenPayload {
-  sub: string;
+  sub: number;
   email: string;
 }
 
