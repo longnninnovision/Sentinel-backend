@@ -42,7 +42,7 @@ export class LoginUseCase
     const { accessToken, refreshToken } =
       await this.tokenService.generateTokens({
         email: user.email,
-        sub: user.id,
+        userId: user.id,
       });
 
     return {
